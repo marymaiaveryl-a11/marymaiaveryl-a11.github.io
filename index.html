@@ -84,15 +84,15 @@ h2{font-size:clamp(30px,4.2vw,46px)}
 .route{position:relative;min-height:760px;display:flex;flex-direction:column}
 .route>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .stop{flex:1;width:400px;display:flex;align-items:center}
-.node{position:relative;z-index:1;flex:none;width:58px;height:58px;margin-right:18px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.node{position:relative;z-index:1;flex:none;width:58px;height:58px;margin-right:18px;transition:transform .18s cubic-bezier(.3,1.5,.5,1)}
 .stop:nth-of-type(even) .node{margin-left:26px}
 .stop.on .node{transform:scale(1.28) rotate(-14deg)}
 .go{text-align:left;display:block;padding:8px 0;border-radius:8px}
 .go strong{display:block;font-size:20px;font-weight:700;line-height:1.25;letter-spacing:-.02em}
 .stop.on .go strong{text-decoration:underline;text-decoration-color:var(--deep);text-decoration-thickness:3px;text-underline-offset:6px}
 .go .date{margin-bottom:7px}
-.info{position:absolute;top:0;right:0;width:calc(100% - 440px);visibility:hidden;opacity:0;transform:translateX(90px);transition:transform .2s ease-in,opacity .15s,visibility 0s .2s}
-.stop.on .info{visibility:visible;opacity:1;transform:none;transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .25s}
+.info{position:absolute;top:0;right:0;width:calc(100% - 440px);visibility:hidden;opacity:0;transform:translateX(90px);transition:transform .1s ease-in,opacity .08s,visibility 0s .1s}
+.stop.on .info{visibility:visible;opacity:1;transform:none;transition:transform .28s cubic-bezier(.16,1,.3,1),opacity .14s}
 .info .say{margin-bottom:20px}
 .date{display:inline-block;font:600 13px var(--mono);padding:5px 12px;
  background:linear-gradient(var(--ink) 0 0) 0 0/12px 2px,linear-gradient(var(--ink) 0 0) 0 0/2px 12px,linear-gradient(var(--ink) 0 0) 100% 0/12px 2px,linear-gradient(var(--ink) 0 0) 100% 0/2px 12px,linear-gradient(var(--ink) 0 0) 0 100%/12px 2px,linear-gradient(var(--ink) 0 0) 0 100%/2px 12px,linear-gradient(var(--ink) 0 0) 100% 100%/12px 2px,linear-gradient(var(--ink) 0 0) 100% 100%/2px 12px;background-repeat:no-repeat;background-color:var(--pale)}
@@ -330,12 +330,12 @@ function draw(){const r=route.getBoundingClientRect(),n=[...route.querySelectorA
 new ResizeObserver(draw).observe(route);
 
 // Events: the stop nearest the pointer pulls its details in from the right
-const stops=[...document.querySelectorAll('.stop')];let wait;
-const pick=s=>{clearTimeout(wait);stops.forEach(e=>{e.classList.toggle('on',e===s);e.querySelector('.go').setAttribute('aria-expanded',e===s)})};
+const stops=[...document.querySelectorAll('.stop')];let wait,next;
+const pick=s=>{clearTimeout(wait);next=null;stops.forEach(e=>{e.classList.toggle('on',e===s);e.querySelector('.go').setAttribute('aria-expanded',e===s)})};
 let mx=-1,my=-1; // ignore events caused by the page scrolling under a still pointer
 addEventListener('pointermove',e=>{mx=e.screenX;my=e.screenY},{passive:true});
-stops.forEach(s=>{s.addEventListener('pointermove',e=>{if(mx<0||(e.screenX===mx&&e.screenY===my)||e.pointerType!=='mouse'||e.target.closest('.info')||s.classList.contains('on'))return;clearTimeout(wait);wait=setTimeout(pick,90,s)});
- s.addEventListener('pointerleave',()=>clearTimeout(wait));
+stops.forEach(s=>{s.addEventListener('pointermove',e=>{if(mx<0||(e.screenX===mx&&e.screenY===my)||e.pointerType!=='mouse'||e.target.closest('.info')||s.classList.contains('on'))return;if(next===s)return;next=s;clearTimeout(wait);wait=setTimeout(pick,25,s)});
+ s.addEventListener('pointerleave',()=>{clearTimeout(wait);next=null});
  const g=s.querySelector('.go');g.onclick=()=>pick(s);g.onfocus=()=>pick(s)});
 pick(stops[0]);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{rootMargin:'0px 0px -22% 0px'});stops.forEach(s=>io.observe(s));
