@@ -59,7 +59,7 @@ h1{font-size:clamp(36px,5.6vw,64px)}
 .lead{margin-top:12px}
 /* writing and photo wall */
 .art{background:var(--sky);border-radius:26px;padding:38px 42px}.art h3{font-size:clamp(23px,3vw,32px);margin:0 0 8px}.art summary{display:inline-block;list-style:none;margin-top:20px}.art summary::-webkit-details-marker{display:none}
-.art details[open] summary{margin-bottom:26px}.read{max-width:43em;font-size:17px;line-height:1.75}.read h4{font-size:20px;margin:28px 0 8px}.read p+p{margin-top:12px}.read img{border-radius:18px;margin:22px 0}.read blockquote{font-size:21px;font-weight:700;line-height:1.45;margin:24px 0;padding:0}
+.art details[open] summary{margin-bottom:26px}.read{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:48px;font-size:17px;line-height:1.75}.read aside{position:sticky;top:84px;align-self:start}.read>div>:first-child{margin-top:0}.read h4{font-size:20px;margin:28px 0 8px}.read p+p{margin-top:12px}.read img{border-radius:18px;width:100%}.read blockquote{font-size:21px;font-weight:700;line-height:1.45;margin:24px 0;padding:0}
 #life{background:var(--pale)}.wall{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}.wall img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px}
 /* research */
 .tag{display:inline-block;background:var(--sun);border-radius:99px;padding:3px 13px;font-size:13.5px;font-weight:500;margin-bottom:12px}
@@ -163,7 +163,7 @@ footer p{margin:8px 0 22px;font-size:18px}
  .paper{grid-template-columns:1fr;padding:24px 20px;gap:20px}.paper h3{font-size:23px}.next{grid-template-columns:1fr 1fr;gap:8px}.next li{padding:16px}.next h3{font-size:16px}
  .dots{gap:4px}.dots i{width:6px;height:6px}.dots i.on{width:6px}
  .hero{padding:24px 0 36px}
- .facts{grid-template-columns:1fr!important}.facts div{border-top:1px solid #EBDD94;padding:7px 0!important}.wall{gap:6px;grid-auto-columns:36vw;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}.wall img{border-radius:12px}.art{padding:24px 20px!important}
+ .facts{grid-template-columns:1fr!important}.facts div{border-top:1px solid #EBDD94;padding:7px 0!important}.wall{gap:6px;grid-auto-columns:36vw;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}.wall img{border-radius:12px}.art{padding:24px 20px!important}.read{grid-template-columns:minmax(0,1fr)!important;gap:24px!important}.read aside{position:static!important}
  .stats{gap:20px;font-size:15px}.lead{font-size:17px}
  .high{gap:16px;margin-right:-20px}.high a{width:82px}.ring{width:78px;height:78px}
  section{padding:54px 0}
@@ -249,22 +249,17 @@ footer p{margin:8px 0 22px;font-size:18px}
 
 <section id="writing"><div class="wrap"><h2>Writing</h2><p class="sub">From my study trip report, August 2026. In Vietnamese.</p>
 <article class="art" lang="vi"><h3>Một buổi chiều ở FPT Software</h3><p>Điều mình mang về sau buổi kiến tập tại F-Town 3: AI trong doanh nghiệp là chuyện tổ chức và giá trị, nhiều hơn là chuyện công cụ.</p>
-<details><summary class="btn">Đọc cả bài</summary><div class="read">
-<p>Chiều 23/07/2026, đoàn sinh viên Khoa Toán Kinh tế đến campus F-Town 3 của FPT Software tại Khu Công nghệ cao. Buổi làm việc có ba phần: seminar “AI at FSOFT: Tầm nhìn và Định hướng” do anh Võ Xuân Cường, AI Engineer Lead, trình bày, phần hỏi đáp kèm minigame, và một vòng tham quan khuôn viên.</p>
-<img src="img/v-talk.jpg" alt="Buổi seminar tại FPT Software" loading="lazy">
+<details><summary class="btn">Đọc cả bài</summary><div class="read"><div><p>Chiều 23/07/2026, đoàn sinh viên Khoa Toán Kinh tế đến campus F-Town 3 của FPT Software tại Khu Công nghệ cao. Buổi làm việc có ba phần: seminar “AI at FSOFT: Tầm nhìn và Định hướng” do anh Võ Xuân Cường, AI Engineer Lead, trình bày, phần hỏi đáp kèm minigame, và một vòng tham quan khuôn viên.</p>
 <h4>AI là cách làm việc hằng ngày</h4>
 <p>Hành trình AI của công ty đi qua ba nấc: từng cá nhân dùng AI để tăng năng suất, AI được chuẩn hóa trong quy trình của nhóm, rồi AI vận hành ở quy mô doanh nghiệp. Cách phân tầng này giúp mình hiểu rằng ứng dụng AI trong doanh nghiệp lớn là bài toán tổ chức và quản trị.</p>
 <p>AI hỗ trợ mọi giai đoạn của một dự án phần mềm, từ tóm tắt yêu cầu khách hàng, rà soát mã nguồn, sinh test case đến phân loại yêu cầu hỗ trợ. Mỗi cải tiến đều được đo bằng giá trị cụ thể: thời gian, chất lượng, tri thức tích lũy.</p>
 <h4>Dùng AI an toàn</h4>
 <p>Diễn giả nhấn mạnh ba nguyên tắc: bảo mật dữ liệu trước tiên, quản lý vòng đời của AI Agent, và dùng AI có trách nhiệm. Mình thấy áp dụng được ngay vào việc học: luôn kiểm chứng vì AI có thể tạo ra thông tin sai, và trung thực trong học thuật.</p>
-<blockquote>Đừng hỏi “AI có thay thế tôi không?”, mà hãy hỏi “Tôi có thể làm gì tốt hơn nhờ AI?”.</blockquote>
 <h4>Một campus nhiều cây</h4>
 <p>Ấn tượng đầu tiên của mình là kiến trúc mở, tràn ánh sáng tự nhiên. Sảnh chính có hệ trần lam gỗ uốn lượn như sóng, giữa tòa nhà là khoảng sân phủ đầy cây xanh nhiệt đới, khác hẳn hình dung của mình về văn phòng công nghệ. Mình dừng lại khá lâu ở khu Hall of Excellence, nơi trưng bày cúp và giải thưởng qua các năm.</p>
-<img src="img/v-ceil.jpg" alt="Sảnh F-Town 3 với trần lam gỗ" loading="lazy">
 <h4>Mình mang về điều gì</h4>
 <p>Chọn đúng nghề quan trọng hơn chọn công ty nổi tiếng. Nền tảng chuyên môn phải vững trước đã. Và phải chủ động trở thành người làm việc được với AI: cung cấp ngữ cảnh tốt, hiểu bài toán, tự ra quyết định cuối cùng.</p>
-<p>Các vai trò phân tích nghiệp vụ, phân tích dữ liệu, kỹ sư dữ liệu hay kỹ sư AI đều cần chung một năng lực: tư duy giải quyết vấn đề, hiểu dữ liệu và biết cộng tác với AI. Đó là hướng mình muốn đi tiếp.</p>
-</div></details></article></div></section>
+<p>Các vai trò phân tích nghiệp vụ, phân tích dữ liệu, kỹ sư dữ liệu hay kỹ sư AI đều cần chung một năng lực: tư duy giải quyết vấn đề, hiểu dữ liệu và biết cộng tác với AI. Đó là hướng mình muốn đi tiếp.</p></div><aside><img src="img/v-talk.jpg" alt="Buổi seminar tại FPT Software" loading="lazy"><blockquote>Đừng hỏi “AI có thay thế tôi không?”, mà hãy hỏi “Tôi có thể làm gì tốt hơn nhờ AI?”.</blockquote><img src="img/v-ceil.jpg" alt="Sảnh F-Town 3 với trần lam gỗ" loading="lazy"></aside></div></details></article></div></section>
 
 <section id="life"><div class="wrap"><h2>Me in real life</h2><p class="sub">City nights, the sea, some green and some cake.</p><div class="wall"><img src="img/r-night1.jpg" alt="Out in the city at night" loading="lazy"><img src="img/r-night2.jpg" alt="Smiling in the city at night" loading="lazy"><img src="img/r-sea1.jpg" alt="By the sea in sunglasses" loading="lazy"><img src="img/r-sea2.jpg" alt="Holding her sunglasses by the sea" loading="lazy"><img src="img/r-green1.jpg" alt="Under a green vine trellis" loading="lazy"><img src="img/r-green2.jpg" alt="Looking back under a green vine trellis" loading="lazy"><img src="img/r-cake1.jpg" alt="Smiling at a small cake" loading="lazy"><img src="img/r-cake.jpg" alt="Showing off the cake" loading="lazy"><img src="img/r-tet.jpg" alt="In a floral áo before Tết" loading="lazy"><img src="img/r-food.jpg" alt="Waiting for lunch" loading="lazy"></div></div></section>
 
