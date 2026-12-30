@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mai Hoàng Ngọc Hân · Portfolio</title>
+<meta name="description" content="Projects and events of Mai Hoàng Ngọc Hân, Applied Mathematics student in Ho Chi Minh City working on Vietnamese speech, text data and AI evaluation.">
+<meta property="og:title" content="Mai Hoàng Ngọc Hân">
+<meta property="og:description" content="I test AI on Vietnamese speech and text.">
+<meta property="og:image" content="https://marymaiaveryl-a11.github.io/img/han.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍋</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=Google+Sans+Code:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#45412F;--lemon:#FFF4B0;--sun:#FFE48A;--deep:#F3B98A;--leaf:#4A7A57;--pale:#FFFCEB;--line:#EFE8C8;--grey:#716C55;--mint:#DDF1DC;--peach:#FFE3D3;--sky:#DCECF8;--lilac:#E9E1F6;--rose:#FBE1E8;
+--sans:"Be Vietnam Pro",system-ui,sans-serif;--mono:"Google Sans Code",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:400 16.5px/1.65 var(--sans);color:var(--ink);background:#fff}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1.12;text-wrap:balance}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--deep);text-decoration-thickness:2px}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+
+.bar{position:sticky;top:0;z-index:5;background:var(--lemon);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.mark{font:600 19px var(--mono);text-decoration:none}
+.burger{width:48px;height:48px;margin-right:-10px;display:grid;place-content:center;gap:6px;border-radius:12px}
+.burger i{width:26px;height:3px;border-radius:3px;background:var(--ink);transition:width .2s}
+.burger i:nth-child(2){width:18px}.burger:hover i{width:26px}
+
+/* profile */
+.hero{background:linear-gradient(rgba(160,130,30,.09) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(160,130,30,.09) 1px,transparent 1px) 0 0/44px 44px,var(--lemon);padding:44px 0 52px}
+.pro{display:grid;grid-template-columns:330px 1fr;gap:56px;align-items:center}
+.slice{position:relative;aspect-ratio:1}
+.ringart{position:absolute;inset:0;width:100%;height:100%;animation:turn 120s linear infinite}
+.slice>img{position:absolute;inset:21.5%;width:57%;height:57%;border-radius:50%;object-fit:cover}
+.a-fruit{position:absolute;left:-7%;bottom:-1%;width:40%;aspect-ratio:1.2;transform:rotate(-14deg)}
+.a-glass{position:absolute;right:-5%;bottom:-5%;width:31%;aspect-ratio:100/140}
+@keyframes turn{to{transform:rotate(360deg)}}
+h1{font-size:clamp(36px,5.6vw,64px)}
+.stats{display:flex;gap:30px;list-style:none;padding:0;margin:16px 0 14px}
+.stats b{font-weight:800;font-size:21px;margin-right:5px}
+.lead{font-size:18px;max-width:34em;margin-bottom:22px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{border:1.5px solid var(--ink);border-radius:99px;padding:9px 20px;text-decoration:none;font-weight:700;background:#fff;display:inline-block}
+.btn.main{background:var(--sun)}
+.btn:hover{background:var(--mint)}
+
+.facts{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;margin:0 0 24px;border:0}
+.facts div{padding:9px 0;border-top:1px solid #EBDD94;min-width:0}.facts dt,.facts dd{padding:0;border:0}.facts dt{font-size:13.5px;font-weight:500;color:var(--grey)}.facts dd{font-weight:700;overflow-wrap:anywhere}.facts a{text-decoration:none}.facts a:hover{text-decoration:underline}
+.lead{margin-top:12px}
+/* writing and photo wall */
+.art{background:var(--sky);border-radius:26px;padding:38px 42px}.art h3{font-size:clamp(23px,3vw,32px);margin:0 0 8px}.art summary{display:inline-block;list-style:none;margin-top:20px}.art summary::-webkit-details-marker{display:none}
+.art details[open] summary{margin-bottom:26px}.read{max-width:43em;font-size:17px;line-height:1.75}.read h4{font-size:20px;margin:28px 0 8px}.read p+p{margin-top:12px}.read img{border-radius:18px;margin:22px 0}.read blockquote{font-size:21px;font-weight:700;line-height:1.45;margin:24px 0;padding:0}
+#life{background:var(--pale)}.wall{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.wall img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:20px}
+/* research */
+.tag{display:inline-block;background:var(--sun);border-radius:99px;padding:3px 13px;font-size:13.5px;font-weight:500;margin-bottom:12px}
+.paper{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;background:var(--mint);border-radius:26px;padding:34px 36px;align-items:center}.paper h3{font-size:27px;margin-bottom:8px}.paper ul{padding-left:1.2em;margin:12px 0 20px;display:grid;gap:6px}.paper li::marker{color:var(--leaf)}.paper>img{border-radius:18px;width:100%}
+.next{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.next li{border-radius:22px;padding:22px;background:var(--sky)}.next li:nth-child(2){background:var(--lilac)}.next li:nth-child(3){background:var(--peach)}.next li:nth-child(4){background:var(--rose)}.next .tag{background:#fff}.next h3{font-size:18.5px;line-height:1.25;letter-spacing:-.02em;margin-bottom:6px}.next p{font-size:15px;line-height:1.5}
+.grid h3{grid-column:1/-1;font-size:17px;letter-spacing:-.01em;margin:10px 0 -2px}.grid h3:first-child{margin-top:0}.tile.solo{grid-column:1/-1;aspect-ratio:2.5}
+#skills{padding:52px 0 34px}#skills dl{margin-top:20px}
+/* highlights */
+.high{display:flex;gap:26px;overflow-x:auto;padding:30px 0 26px;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.high a{flex:none;width:92px;text-align:center;font-size:13.5px;font-weight:500;line-height:1.3;text-decoration:none}
+.ring{display:block;width:88px;height:88px;margin:0 auto 8px;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,#FFD0B5,#FFF0A6,#BFE3BF,#CFE0F5,#E3D5F5,#FFD0B5)}
+.ring>*{width:100%;height:100%;border-radius:50%;border:3px solid #fff;object-fit:cover}
+.ring span{display:grid;place-items:center;background:var(--sun);font:600 19px var(--mono)}
+.high a:hover .ring{transform:rotate(-6deg)}
+
+section{padding:72px 0}
+h2{font-size:clamp(30px,4.2vw,46px)}
+.sub{color:var(--grey);margin:8px 0 40px;max-width:38em}
+
+/* route: stops on the left, details slide in on the right */
+#events{overflow-x:clip}
+.route{position:relative;min-height:760px;display:flex;flex-direction:column}
+.route>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stop{flex:1;width:400px;display:flex;align-items:center}
+.node{position:relative;z-index:1;flex:none;width:58px;height:58px;margin-right:18px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.stop:nth-of-type(even) .node{margin-left:26px}
+.stop.on .node{transform:scale(1.28) rotate(-14deg)}
+.go{text-align:left;display:block;padding:8px 0;border-radius:8px}
+.go strong{display:block;font-size:20px;font-weight:700;line-height:1.25;letter-spacing:-.02em}
+.stop.on .go strong{text-decoration:underline;text-decoration-color:var(--deep);text-decoration-thickness:3px;text-underline-offset:6px}
+.go .date{margin-bottom:7px}
+.info{position:absolute;top:0;right:0;width:calc(100% - 440px);visibility:hidden;opacity:0;transform:translateX(90px);transition:transform .2s ease-in,opacity .15s,visibility 0s .2s}
+.stop.on .info{visibility:visible;opacity:1;transform:none;transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .25s}
+.info .say{margin-bottom:20px}
+.date{display:inline-block;font:600 13px var(--mono);padding:5px 12px;
+ background:linear-gradient(var(--ink) 0 0) 0 0/12px 2px,linear-gradient(var(--ink) 0 0) 0 0/2px 12px,linear-gradient(var(--ink) 0 0) 100% 0/12px 2px,linear-gradient(var(--ink) 0 0) 100% 0/2px 12px,linear-gradient(var(--ink) 0 0) 0 100%/12px 2px,linear-gradient(var(--ink) 0 0) 0 100%/2px 12px,linear-gradient(var(--ink) 0 0) 100% 100%/12px 2px,linear-gradient(var(--ink) 0 0) 100% 100%/2px 12px;background-repeat:no-repeat;background-color:var(--pale)}
+.say p+p{margin-top:10px}
+.post{border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden;min-width:0;box-shadow:0 14px 34px -22px rgba(120,95,0,.6)}
+.ph{display:flex;align-items:center;gap:10px;padding:11px 14px;font-size:14px;line-height:1.3}
+.ph img{width:36px;height:36px;border-radius:50%}
+.ph b{display:block}
+.ph span span{color:var(--grey)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar,.high::-webkit-scrollbar{display:none}
+.page{flex:none;width:100%;scroll-snap-align:center;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.page>*{width:100%;aspect-ratio:3/2;object-fit:cover;min-width:0}.page.duo>*{aspect-ratio:1}.page.trio{grid-template-columns:repeat(3,1fr)}.page.trio>*{aspect-ratio:3/4}
+.post{position:relative}.pf[hidden],.cnt[hidden]{display:none!important}.cnt{display:none}
+.card{display:flex;flex-direction:column;justify-content:space-between;padding:26px;background:var(--sun)}
+.card b{font-size:clamp(30px,3.6vw,46px);font-weight:800;line-height:1;letter-spacing:-.04em}
+
+.card span{font-weight:500}
+.pf{display:flex;align-items:center;justify-content:space-between;height:54px;padding:0 8px}
+.pf button{width:44px;height:44px;border-radius:50%;font-size:20px}
+.pf button:hover:not(:disabled){background:var(--lemon)}.pf button:disabled{opacity:.25;cursor:default}
+.dots{display:flex;gap:6px}.dots i{flex:none;width:7px;height:7px;border-radius:9px;background:var(--line);transition:.25s}.dots i.on{width:22px;background:var(--deep)}
+
+/* project grid */
+.work{background:#F3F9F1}
+.desk{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:28px;align-items:start}
+.work{overflow-x:clip}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border-radius:18px;aspect-ratio:1.35;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;text-decoration:none;background:var(--c);color:var(--f,var(--ink));min-width:0;transition:filter .2s}
+.tile small{font:600 13px/1.3 var(--mono)}
+.tile b{font-size:clamp(34px,4vw,46px);font-weight:800;letter-spacing:-.05em;line-height:1}
+.tile strong{display:block;font-weight:700;line-height:1.25}
+.tile em{font-style:normal;font-size:14px;line-height:1.35;display:block}
+.tile:hover{filter:brightness(1.06) saturate(1.1)}.tile:hover strong{text-decoration:underline;text-underline-offset:4px}
+.tile:focus-visible{outline-offset:-6px}
+.tile[aria-current]{box-shadow:inset 0 0 0 3px var(--ink)}
+#pd{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 28px 30px;height:var(--gh,700px);overflow-y:auto;min-width:0}
+#pd.in{animation:pull .45s cubic-bezier(.16,1,.3,1)}@keyframes pull{from{transform:translateX(90px);opacity:0}}
+#pd h3{font-size:28px;margin-bottom:8px}#pd>ul{padding-left:1.2em;margin:12px 0 20px;display:grid;gap:7px}#pd li::marker{color:var(--deep)}
+summary{cursor:pointer}
+
+dl{display:grid;grid-template-columns:200px 1fr;border-top:2px solid var(--ink);margin-top:28px}
+dt,dd{padding:15px 0;border-bottom:1px solid var(--line);margin:0}
+dt{font-weight:700}
+footer{background:var(--lemon);padding:56px 0}
+footer .wrap{position:relative}.f-glass{position:absolute;right:20px;bottom:-56px;width:118px;height:165px}.f-fruit{position:absolute;right:122px;bottom:-56px;width:104px;height:86px}
+footer p{margin:8px 0 22px;font-size:18px}
+
+/* menu */
+#menu{position:fixed;top:62px;right:0;bottom:0;z-index:4;width:min(340px,86vw);padding:14px 26px 32px;overflow-y:auto;background:#fff;border-left:1px solid var(--line);box-shadow:-20px 0 50px -30px rgba(120,95,0,.5);transform:translateX(105%);visibility:hidden;transition:transform .35s cubic-bezier(.16,1,.3,1),visibility 0s .35s}
+#menu.open{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+#menu h3{font-size:15px;letter-spacing:0;color:var(--leaf);margin:20px 0 4px}
+#menu a{display:block;padding:9px 0;text-decoration:none;border-bottom:1px solid var(--line);font-weight:500}
+#menu a:hover{color:var(--leaf);padding-left:6px}
+.role{color:var(--leaf);font-weight:700}
+.rm{margin-top:28px;border:1px solid var(--line);border-radius:14px}
+.rmh{font:600 14px var(--mono);padding:11px 18px;border-bottom:1px solid var(--line);background:var(--pale);border-radius:14px 14px 0 0}
+.md{padding:20px 22px;overflow-wrap:anywhere;font-size:15.5px}
+.md>*+*{margin-top:13px}.md h1{font-size:25px}.md h2{font-size:21px;margin-top:28px}.md h3{font-size:18px;margin-top:22px}
+.md ul,.md ol{padding-left:1.4em}.md table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px;overflow-wrap:normal}
+.md td,.md th{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top;min-width:90px}
+.md code{font:400 .9em var(--mono);background:var(--pale);padding:1px 5px;border-radius:5px}
+.md pre{background:var(--ink);color:#fff;padding:14px 16px;border-radius:10px;overflow-x:auto}.md pre code{background:none;padding:0}
+.md blockquote{border-left:4px solid var(--sun);padding-left:14px}.md hr{border:0;border-top:1px solid var(--line)}
+
+@media(max-width:800px){
+ .paper{grid-template-columns:1fr;padding:24px 20px;gap:20px}.paper h3{font-size:23px}.next{grid-template-columns:1fr 1fr;gap:8px}.next li{padding:16px}.next h3{font-size:16px}
+ .dots{gap:4px}.dots i{width:6px;height:6px}.dots i.on{width:6px}
+ .hero{padding:24px 0 36px}
+ .facts{grid-template-columns:1fr!important}.facts div{border-top:1px solid #EBDD94;padding:7px 0!important}.wall{max-width:none;display:grid;grid-template-columns:repeat(3,1fr);gap:2px!important;margin-inline:-20px}.wall img{border-radius:0!important;aspect-ratio:3/4;object-fit:cover}.art{padding:24px 20px!important}
+ .stats{gap:20px;font-size:15px}.lead{font-size:17px}
+ .high{gap:16px;margin-right:-20px}.high a{width:82px}.ring{width:78px;height:78px}
+ section{padding:54px 0}
+ .route{min-height:0!important;margin-inline:-20px}.route>svg{display:none}
+ .stop{width:auto;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;scroll-margin-top:61px;padding-bottom:30px}
+ .stop .node,.stop:nth-of-type(even) .node,.stop.on .node{width:46px;height:46px;margin:10px 11px 10px 16px;transform:none}
+ .go{display:flex;flex-direction:column-reverse;padding:0 16px 0 0}.go strong,.stop.on .go strong{font-size:16px;text-decoration:none}
+ .go .date{font:400 13.5px/1.35 var(--sans);color:var(--grey);background:none;padding:0;margin:0;text-align:left}
+ .info,.stop.on .info{position:static;grid-column:1/-1;width:auto;min-width:0;display:flex;flex-direction:column;visibility:visible;opacity:0;transform:translateX(70px);transition:transform .6s cubic-bezier(.16,1,.3,1),opacity .4s}
+ .stop.seen .info{opacity:1;transform:none}
+ .info .say{order:2;margin:0;padding:10px 16px 0;font-size:15.5px;line-height:1.55}.say p+p{margin-top:6px}
+ .post{border:0;border-radius:0;box-shadow:none}.ph{display:none}
+ .page,.page.duo,.page.trio{grid-template-columns:1fr}.page>*,.page.duo>*{aspect-ratio:5/4}.page.trio>*{aspect-ratio:4/5}
+ .pf{height:26px;justify-content:center}.pf button{display:none}
+ .cnt{display:block;position:absolute;top:12px;right:12px;background:rgba(69,65,47,.72);color:#fff;font-size:12.5px;line-height:1;padding:7px 10px;border-radius:99px}
+ .pro>div:last-child{display:contents}.pro{grid-template-columns:128px minmax(0,1fr);gap:0 20px;align-items:center}.slice{width:100%;margin:0}
+ h1{font-size:29px}.lead,.facts,.pro .btns{grid-column:1/-1}.lead{margin:22px 0 14px;font-size:16px}
+ .facts div{display:flex;justify-content:space-between;align-items:baseline;gap:14px}.facts dd{text-align:right;font-size:15px}.facts dt{flex:none}
+ .pro .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pro .btn.main{grid-column:1/-1}.pro .btn{text-align:center;border-radius:12px;padding:8px}
+ .desk{display:block}.grid{gap:4px}.tile{padding:13px;aspect-ratio:1}.tile em{font-size:13px}
+ #pd{grid-column:1/-1;height:auto;border-radius:0;padding:22px 18px;scroll-margin-top:80px}#pd h3{font-size:23px}
+ footer{padding-bottom:150px}.f-glass,.f-fruit{bottom:-150px}.f-glass{width:92px;height:129px}.f-fruit{right:100px;width:84px;height:70px}
+ dl{grid-template-columns:1fr}dt{border:0;padding-bottom:0}dd{padding-top:2px}
+ .md{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){.ringart,#pd.in{animation:none}.info,.stop.on .info,.node,#menu,#menu.open{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lemon" viewBox="-50 -50 100 100"><circle r="48" fill="#FFDF85"/><circle r="41" fill="#FFFDF0"/><g fill="#FFF0A6"><path d="M0 -6 L13 -33 A36 36 0 0 0 -13 -33 Z" transform="rotate(0)"/><path d="M0 -6 L13 -33 A36 36 0 0 0 -13 -33 Z" transform="rotate(45)"/><path d="M0 -6 L13 -33 A36 36 0 0 0 -13 -33 Z" transform="rotate(90)"/><path d="M0 -6 L13 -33 A36 36 0 0 0 -13 -33 Z" transform="rotate(135)"/><path d="M0 -6 L13 -33 A36 36 0 0 0 -13 -33 Z" transform="rotate(180)"/><path d="M0 -6 L13 -33 A36 36 0 0 0 -13 -33 Z" transform="rotate(225)"/><path d="M0 -6 L13 -33 A36 36 0 0 0 -13 -33 Z" transform="rotate(270)"/><path d="M0 -6 L13 -33 A36 36 0 0 0 -13 -33 Z" transform="rotate(315)"/></g></symbol>
+<symbol id="fruit" viewBox="-60 -50 120 100"><path d="M8 -34C14 -50 34 -50 44 -44C38 -32 22 -28 8 -34Z" fill="#A9D3A9"/><path d="M-56 4C-50 0 -48 -4 -44 -10C-32 -34 -8 -38 12 -34C30 -30 40 -20 45 -7C48 -4 54 -2 56 3C54 9 48 10 45 13C38 32 18 42 -6 40C-28 38 -40 26 -46 12C-50 10 -54 8 -56 4Z" fill="#FFEE9C" stroke="#8A815A" stroke-width="3" stroke-linejoin="round"/><path d="M-30 -8C-24 -20 -12 -25 0 -25" fill="none" stroke="#FFFBE0" stroke-width="6" stroke-linecap="round"/><path d="M8 -34L26 -39" stroke="#8DBB90" stroke-width="2.5" stroke-linecap="round"/></symbol>
+<symbol id="glass" viewBox="0 0 100 140"><path d="M58 52L74 6L90 2" fill="none" stroke="#A9D3A9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 34H82L74 134H22Z" fill="#fff" fill-opacity=".85"/><path d="M16.500 56H79.500L74 134H22Z" fill="#FFF0A6"/><rect x="27" y="62" width="20" height="20" rx="4" fill="#fff" fill-opacity=".75" transform="rotate(-12 37 72)"/><rect x="50" y="76" width="19" height="19" rx="4" fill="#fff" fill-opacity=".65" transform="rotate(14 59 85)"/><path d="M14 34H82L74 134H22Z" fill="none" stroke="#8A815A" stroke-width="3.500" stroke-linejoin="round"/><g transform="translate(18 34)"><circle r="17" fill="#FFDF85"/><circle r="14" fill="#FFFDF0"/><g stroke="#FFEE9C" stroke-width="6" stroke-linecap="round"><path d="M0 -5V-9M4.300 -2.500L7.800 -4.500M4.300 2.500L7.800 4.500M0 5V9M-4.300 2.500L-7.800 4.500M-4.300 -2.500L-7.800 -4.500"/></g></g></symbol></svg>
+<div class="bar"><div class="wrap"><a class="mark" href="#top">ngochan.lemon</a><button class="burger" id="mb" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button></div></div>
+
+<header class="hero" id="top"><div class="wrap pro">
+ <div class="slice"><svg class="ringart" viewBox="-300 -300 600 600" aria-hidden="true"><circle r="294" fill="#FFDF85"/><circle r="276" fill="#FFFDF0"/><g fill="#FFEE9C" stroke="#FFEE9C" stroke-width="12" stroke-linejoin="round"><path d="M-33.3 -189.1L-49.8 -245.0A250 250 0 0 1 49.8 -245.0L33.3 -189.1A192 192 0 0 0 -33.3 -189.1Z"/><path d="M65.7 -180.4L79.3 -237.1A250 250 0 0 1 165.7 -187.2L123.4 -147.1A192 192 0 0 0 65.7 -180.4Z"/><path d="M147.1 -123.4L187.2 -165.7A250 250 0 0 1 237.1 -79.3L180.4 -65.7A192 192 0 0 0 147.1 -123.4Z"/><path d="M189.1 -33.3L245.0 -49.8A250 250 0 0 1 245.0 49.8L189.1 33.3A192 192 0 0 0 189.1 -33.3Z"/><path d="M180.4 65.7L237.1 79.3A250 250 0 0 1 187.2 165.7L147.1 123.4A192 192 0 0 0 180.4 65.7Z"/><path d="M123.4 147.1L165.7 187.2A250 250 0 0 1 79.3 237.1L65.7 180.4A192 192 0 0 0 123.4 147.1Z"/><path d="M33.3 189.1L49.8 245.0A250 250 0 0 1 -49.8 245.0L-33.3 189.1A192 192 0 0 0 33.3 189.1Z"/><path d="M-65.7 180.4L-79.3 237.1A250 250 0 0 1 -165.7 187.2L-123.4 147.1A192 192 0 0 0 -65.7 180.4Z"/><path d="M-147.1 123.4L-187.2 165.7A250 250 0 0 1 -237.1 79.3L-180.4 65.7A192 192 0 0 0 -147.1 123.4Z"/><path d="M-189.1 33.3L-245.0 49.8A250 250 0 0 1 -245.0 -49.8L-189.1 -33.3A192 192 0 0 0 -189.1 33.3Z"/><path d="M-180.4 -65.7L-237.1 -79.3A250 250 0 0 1 -187.2 -165.7L-147.1 -123.4A192 192 0 0 0 -180.4 -65.7Z"/><path d="M-123.4 -147.1L-165.7 -187.2A250 250 0 0 1 -79.3 -237.1L-65.7 -180.4A192 192 0 0 0 -123.4 -147.1Z"/></g></svg><img src="img/han.jpg" width="800" height="800" alt="Ngọc Hân holding a small cake"><svg class="a-fruit" aria-hidden="true"><use href="#fruit"/></svg><svg class="a-glass" aria-hidden="true"><use href="#glass"/></svg></div>
+ <div><h1>Mai Hoàng Ngọc Hân</h1>
+  <p class="lead">Applied Mathematics student at UEL, open to AI and data science internships.</p>
+  <dl class="facts">
+   <div><dt>Date of birth</dt><dd>25 January 2006</dd></div>
+   <div><dt>Phone</dt><dd><a href="tel:+84962202044">+84 962 202 044</a></dd></div>
+   <div><dt>Personal email</dt><dd><a href="mailto:marymai.averyl@gmail.com">marymai.averyl@gmail.com</a></dd></div>
+   <div><dt>UEL email</dt><dd><a href="mailto:hanmhnk24413@st.uel.edu.vn">hanmhnk24413@st.uel.edu.vn</a></dd></div>
+   <div><dt>University</dt><dd>University of Economics and Law, VNU-HCM</dd></div>
+   <div><dt>Faculty</dt><dd>Mathematical Economics</dd></div>
+  </dl>
+  <div class="btns"><a class="btn main" href="#work">See projects</a><a class="btn" href="#research">Research</a><a class="btn" href="#events">My journey</a><a class="btn" href="https://www.linkedin.com/in/mai-hoang-ngoc-han1303">LinkedIn</a><a class="btn" href="https://github.com/marymaiaveryl-a11">GitHub</a></div>
+ </div></div></header>
+
+<main>
+<section id="skills"><div class="wrap"><h2>What I use</h2>
+ <dl><dt>Programming</dt><dd>Python (pandas, PyTorch, Transformers, scikit-learn), SQL, R, Git</dd>
+ <dt>Speech and text</dt><dd>PhoBERT, Whisper, text-to-speech, Vietnamese text normalisation</dd>
+ <dt>AI evaluation</dt><dd>Test sets, labelling, word error rate, precision and recall, error analysis</dd>
+ <dt>Statistics</dt><dd>Regression, hypothesis testing, time series, Operations Research</dd>
+ <dt>Languages</dt><dd>Vietnamese (native), English (IELTS 6.0)</dd></dl></div></section>
+
+<div class="wrap"><nav class="high" aria-label="Events"><a href="#e-green"><span class="ring"><img src="img/g-1.jpg" alt=""></span>Green in Blue</a><a href="#e-training"><span class="ring"><img src="img/m-2.jpg" alt=""></span>Training</a><a href="#e-yep"><span class="ring"><img src="img/y-1.jpg" alt=""></span>Sun Studio</a><a href="#e-visits"><span class="ring"><img src="img/v-mirror.jpg" alt=""></span>Company visits</a><a href="#e-sudo"><span class="ring"><img src="img/s-seat.jpg" alt=""></span>Sudo Code</a><a href="#e-isce"><span class="ring"><img src="img/e-isce1.jpg" alt=""></span>ISCE 2026</a><a href="#e-biz"><span class="ring"><img src="img/b-flower.jpg" alt=""></span>BIZXMATH</a><a href="#e-sv5t"><span class="ring"><img src="img/u-lawn.jpg" alt=""></span>Five Merits</a><a href="#e-effi"><span class="ring"><img src="img/e-effi1.jpg" alt=""></span>EFFI Club</a></nav></div>
+
+<section id="events"><div class="wrap">
+ <h2>Where I have been</h2><p class="sub">Nine stops since 2025. Move along the lemons to see each one.</p>
+ <div class="route">
+  <article class="stop" id="e-green"><svg class="node" aria-hidden="true"><use href="#fruit"/></svg><h3><button class="go"><span class="date">2025</span><strong>Green in Blue volunteering</strong></button></h3><div class="info"><div class="say"><p>A student volunteer campaign of VNU-HCM. We picked up litter around the university area.</p></div><div class="post" data-where="VNU-HCM"><img src="img/g-1.jpg" alt="Volunteers in blue shirts filling bin bags"><img src="img/g-2.jpg" alt="Volunteers cleaning a flower bed" loading=lazy></div></div></article>
+ <article class="stop" id="e-training"><svg class="node" aria-hidden="true"><use href="#lemon"/></svg><h3><button class="go"><span class="date">Jun 2025</span><strong>Defence training</strong></button></h3><div class="info"><div class="say"><p>National defence education, a required course, at the VNU-HCM centre.</p></div><div class="post" data-where="VNU-HCM defence education centre"><img src="img/m-6.jpg" alt="Sitting on the field at the training centre" loading="lazy"><img src="img/m-2.jpg" alt="Sitting on the field in front of the centre" loading=lazy></div></div></article>
+ <article class="stop" id="e-yep"><svg class="node" aria-hidden="true"><use href="#lemon"/></svg><h3><button class="go"><span class="date">30 Jan 2026</span><strong>Year End Party at Sun Studio</strong></button></h3><div class="info"><div class="say"><p>I joined the 2025 party as a guest, dressed up for Tết and drew a fortune for the new year.</p></div><div class="post" data-where="SUN.STUDIO"><img src="img/y-1.jpg" alt="In a floral áo in front of the party backdrop" loading="lazy"><img src="img/y-2.jpg" alt="By the new year fortune wall" loading="lazy"><img src="img/y-3.jpg" alt="Side portrait by the fortune wall" loading="lazy"></div></div></article>
+ <article class="stop" id="e-visits"><svg class="node" aria-hidden="true"><use href="#lemon"/></svg><h3><button class="go"><span class="date">22–24 Jul 2026</span><strong>Six companies in three days</strong></button></h3><div class="info"><div class="say"><p>A study trip with the Faculty of Mathematical Economics: SSI, KIS Vietnam, Ajinomoto, FPT Software, Real-time Robotics and ACB.</p><p>FPT Software stayed with me the most. <a href="#writing">Read what I wrote about it</a></p></div><div class="post" data-where="FPT Software, ACB, Ajinomoto"><img src="img/e-fpt1.jpg" alt="FPT Software Hall of Excellence sign" loading="lazy"><img src="img/v-mirror.jpg" alt="Mirror photo with classmates at F-Town 3" loading="lazy"><img src="img/v-garden.jpg" alt="Students walking through the campus garden" loading="lazy"><img src="img/v-globe.jpg" alt="Students in front of a round LED screen" loading="lazy"><img src="img/v-talk.jpg" alt="Seminar at FPT Software" loading="lazy"><img src="img/v-acb1.jpg" alt="Seminar at ACB" loading="lazy"><img src="img/v-acb2.jpg" alt="Students listening at ACB" loading="lazy"><img src="img/v-aji.jpg" alt="Ajinomoto products on a table" loading="lazy"></div></div></article>
+ <article class="stop" id="e-sudo"><svg class="node" aria-hidden="true"><use href="#lemon"/></svg><h3><button class="go"><span class="date">Aug–Dec 2026</span><strong>Sudo Code, season 4</strong></button></h3><div class="info"><div class="say"><p>A mentorship by Women Techmakers HCMC. I was 1 of 36 mentees and worked on speech data and evaluation for a Vietnamese AI sales agent.</p><p>We presented it on 13 December, at DevFest Ho Chi Minh City. <a href="#p/telesale">See the project</a></p></div><div class="post" data-where="DevFest Ho Chi Minh City"><img src="img/s-stage.jpg" alt="Three team members on the Demo Day stage"><img src="img/s-seat.jpg" alt="Listening in the audience in the program shirt" loading=lazy><img src="img/s-all.jpg" alt="All mentees and mentors together" loading=lazy><img src="img/s-cert.jpg" alt="Certificate of completion and gifts" loading=lazy></div></div></article>
+ <article class="stop" id="e-isce"><svg class="node" aria-hidden="true"><use href="#lemon"/></svg><h3><button class="go"><span class="date">27 Nov 2026</span><strong>Presenting our paper at ISCE</strong></button></h3><div class="info"><div class="say"><p>The Third International Student Conference on Economics, at Can Tho University. Ours was one of 24 papers chosen for presentation, out of 123 submitted.</p><p>I was first author, in a team of three. <a href="#research">Read about the study</a> or <a href="https://cse.ctu.edu.vn/su-kien/3218-truong-kinh-te-cse-to-chuc-hoi-thao-khoa-hoc-quoc-te-sinh-vien-kinh-te-lan-thu-iii-isce-2026.html" target="_blank" rel="noopener">the university’s report</a></p></div><div class="post" data-where="Can Tho University"><img src="img/e-isce1.jpg" alt="Three team members holding a certificate"><img src="img/i-session.jpg" alt="Presenters receiving certificates after the session" loading=lazy><img src="img/e-isce2.jpg" alt="Certificate of appreciation for the paper" loading=lazy><div class="card" style="background:var(--mint)"><span>Papers chosen to present</span><b>24 of 123</b></div></div></div></article>
+ <article class="stop" id="e-biz"><svg class="node" aria-hidden="true"><use href="#lemon"/></svg><h3><button class="go"><span class="date">11 Dec 2026</span><strong>BIZXMATH final round</strong></button></h3><div class="info"><div class="say"><p>A business and mathematics competition at UEL. Our team reached the top 5 and won a consolation prize.</p><p>I wrote the company case studies and the training plan.</p></div><div class="post" data-where="University of Economics and Law"><img src="img/b-prize.jpg" alt="Teams on stage with prizes and flowers"><img src="img/b-talk.jpg" alt="Presenting in front of the screen" loading=lazy><img src="img/b-flower.jpg" alt="Consolation prize board, flowers and trophy" loading=lazy><div class="card" style="background:var(--peach)"><span>BIZXMATH Challenge 2026</span><b>Top 5</b></div></div></div></article>
+ <article class="stop" id="e-sv5t"><svg class="node" aria-hidden="true"><use href="#lemon"/></svg><h3><button class="go"><span class="date">Dec 2026</span><strong>Student of Five Merits</strong></button></h3><div class="info"><div class="say"><p>An award for ethics, study, fitness, volunteering and integration. I received it at faculty level.</p></div><div class="post" data-where="University of Economics and Law"><img src="img/u-lawn.jpg" alt="On the grass at UEL with certificates and a medal"><img src="img/u-sign.jpg" alt="Next to the UEL sign" loading=lazy><img src="img/u-medal.jpg" alt="The Student of Five Merits medal" loading="lazy"><img src="img/u-flowers.jpg" alt="Medal and certificate next to roses" loading="lazy"></div></div></article>
+ <article class="stop" id="e-effi"><svg class="node" aria-hidden="true"><use href="#glass"/></svg><h3><button class="go"><span class="date">27 Dec 2026</span><strong>Closing my term at EFFI</strong></button></h3><div class="info"><div class="say"><p>The English club’s congress. I was Head of Events from 2025 to 2026, led a team of 8 and ran a talkshow for more than 90 people.</p></div><div class="post" data-where="EFFI English Club, UEL"><img src="img/e-effi1.jpg" alt="Speaking into a microphone in the club shirt"><img src="img/e-effi2.jpg" alt="Club members together at the congress" loading=lazy><img src="img/f-gift.jpg" alt="Receiving a farewell gift" loading=lazy><img src="img/f-team.jpg" alt="The new and former club leaders" loading=lazy></div></div></article>
+ </div></div></section>
+
+<section id="research"><div class="wrap"><h2>Research</h2><p class="sub">One paper presented, four studies under way.</p>
+<article class="paper"><div><span class="tag">Presented, November 2026</span><h3>Finding financial harm signals in Vietnamese app reviews</h3>
+<p class="role">First author, team of three. My part: data, labelling and the classifier.</p>
+<ul><li>Prepared 429,000 app reviews and labelled 384 with a second person.</li><li>Fine-tuned PhoBERT to detect money-related complaints: F1 0.86, recall 0.90 on 96 validation reviews.</li><li>Team finding: flagged reviews were 22.4 percentage points more likely to have one star. This is a correlation.</li><li>One of 24 papers chosen for ISCE 2026, out of 123 submitted.</li></ul>
+<div class="btns"><a class="btn main" href="#e-isce">See the event</a><a class="btn" href="https://cse.ctu.edu.vn/su-kien/3218-truong-kinh-te-cse-to-chuc-hoi-thao-khoa-hoc-quoc-te-sinh-vien-kinh-te-lan-thu-iii-isce-2026.html" target="_blank" rel="noopener">University report</a></div></div>
+<img src="img/i-session.jpg" alt="Presenters receiving certificates at ISCE 2026" loading="lazy"></article>
+<ol class="next"><li><span class="tag">In progress</span><h3>Fintech app reviews, the follow-up</h3><p>Extends the ISCE study.</p></li><li><span class="tag">In progress</span><h3>Stock returns and in-context learning</h3><p>My part: the return data the models learn from.</p></li><li><span class="tag">In progress</span><h3>Urban heat in Ho Chi Minh City</h3><p>My part: urban space and population data.</p></li><li><span class="tag">In progress</span><h3>Greener last-mile delivery</h3><p>How green delivery options are adopted.</p></li></ol></div></section>
+
+<section class="work" id="work"><div class="wrap"><h2>Projects</h2><p class="sub">Grouped by field. Each tile shows the number that sums it up. Pick one and its story slides in, README included.</p><div class="desk"><div class="grid" id="grid"></div><div id="pd" tabindex="-1" aria-live="polite"></div></div></div></section>
+
+<section id="writing"><div class="wrap"><h2>Writing</h2><p class="sub">From my study trip report, August 2026. In Vietnamese.</p>
+<article class="art" lang="vi"><h3>Một buổi chiều ở FPT Software</h3><p>Điều mình mang về sau buổi kiến tập tại F-Town 3: AI trong doanh nghiệp là chuyện tổ chức và giá trị, nhiều hơn là chuyện công cụ.</p>
+<details><summary class="btn">Đọc cả bài</summary><div class="read">
+<p>Chiều 23/07/2026, đoàn sinh viên Khoa Toán Kinh tế đến campus F-Town 3 của FPT Software tại Khu Công nghệ cao. Buổi làm việc có ba phần: seminar “AI at FSOFT: Tầm nhìn và Định hướng” do anh Võ Xuân Cường, AI Engineer Lead, trình bày, phần hỏi đáp kèm minigame, và một vòng tham quan khuôn viên.</p>
+<img src="img/v-talk.jpg" alt="Buổi seminar tại FPT Software" loading="lazy">
+<h4>AI là cách làm việc hằng ngày</h4>
+<p>Hành trình AI của công ty đi qua ba nấc: từng cá nhân dùng AI để tăng năng suất, AI được chuẩn hóa trong quy trình của nhóm, rồi AI vận hành ở quy mô doanh nghiệp. Cách phân tầng này giúp mình hiểu rằng ứng dụng AI trong doanh nghiệp lớn là bài toán tổ chức và quản trị.</p>
+<p>AI hỗ trợ mọi giai đoạn của một dự án phần mềm, từ tóm tắt yêu cầu khách hàng, rà soát mã nguồn, sinh test case đến phân loại yêu cầu hỗ trợ. Mỗi cải tiến đều được đo bằng giá trị cụ thể: thời gian, chất lượng, tri thức tích lũy.</p>
+<h4>Dùng AI an toàn</h4>
+<p>Diễn giả nhấn mạnh ba nguyên tắc: bảo mật dữ liệu trước tiên, quản lý vòng đời của AI Agent, và dùng AI có trách nhiệm. Mình thấy áp dụng được ngay vào việc học: luôn kiểm chứng vì AI có thể tạo ra thông tin sai, và trung thực trong học thuật.</p>
+<blockquote>Đừng hỏi “AI có thay thế tôi không?”, mà hãy hỏi “Tôi có thể làm gì tốt hơn nhờ AI?”.</blockquote>
+<h4>Một campus nhiều cây</h4>
+<p>Ấn tượng đầu tiên của mình là kiến trúc mở, tràn ánh sáng tự nhiên. Sảnh chính có hệ trần lam gỗ uốn lượn như sóng, giữa tòa nhà là khoảng sân phủ đầy cây xanh nhiệt đới, khác hẳn hình dung của mình về văn phòng công nghệ. Mình dừng lại khá lâu ở khu Hall of Excellence, nơi trưng bày cúp và giải thưởng qua các năm.</p>
+<img src="img/v-ceil.jpg" alt="Sảnh F-Town 3 với trần lam gỗ" loading="lazy">
+<h4>Mình mang về điều gì</h4>
+<p>Chọn đúng nghề quan trọng hơn chọn công ty nổi tiếng. Nền tảng chuyên môn phải vững trước đã. Và phải chủ động trở thành người làm việc được với AI: cung cấp ngữ cảnh tốt, hiểu bài toán, tự ra quyết định cuối cùng.</p>
+<p>Các vai trò phân tích nghiệp vụ, phân tích dữ liệu, kỹ sư dữ liệu hay kỹ sư AI đều cần chung một năng lực: tư duy giải quyết vấn đề, hiểu dữ liệu và biết cộng tác với AI. Đó là hướng mình muốn đi tiếp.</p>
+</div></details></article></div></section>
+
+<section id="life"><div class="wrap"><h2>In between</h2><p class="sub">The sea, some cake and one very lemon T-shirt.</p><div class="wall"><img src="img/l-sea1.jpg" alt="On the rocks by the sea, in sunglasses" loading="lazy"><img src="img/l-sea6.jpg" alt="Fixing her hair by the sea, in sunglasses" loading="lazy"><img src="img/l-sea5.jpg" alt="Holding her sunglasses by the sea" loading="lazy"><img src="img/l-cake1.jpg" alt="Smiling at a small cake" loading="lazy"><img src="img/l-cake2.jpg" alt="Showing off the cake" loading="lazy"><img src="img/l-food.jpg" alt="Waiting for lunch" loading="lazy"></div></div></section>
+
+</main>
+<footer id="contact"><div class="wrap"><svg class="f-glass" aria-hidden="true"><use href="#glass"/></svg><svg class="f-fruit" aria-hidden="true"><use href="#fruit"/></svg><h2>Let’s talk</h2><p>I am available full-time, Monday to Friday, and can start right away.</p>
+ <div class="btns"><a class="btn main" href="mailto:marymai.averyl@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/mai-hoang-ngoc-han1303">LinkedIn</a><a class="btn" href="https://github.com/marymaiaveryl-a11">GitHub</a></div></div></footer>
+
+<nav id="menu" aria-label="Menu"><a href="#top">Home</a><a href="#skills">Skills</a><a href="#events">Events</a><a href="#research">Research</a><a href="#work">Projects</a><a href="#writing">Writing</a><a href="#life">Life</a><a href="#contact">Contact</a><h3>Open a project</h3><div id="ml"></div></nav>
+
+<script>
+const ME='marymaiaveryl-a11/';
+const P={
+telesale:{t:'Vietnamese AI sales agent',k:'speech AI',n:'8.4%',s:'word error rate, down from 21.5%',c:'#FFF0A6',role:'Sudo Code 2026, team project. My part: speech data and evaluation.',
+ f:['Built a test set of 120 simulated sales calls: 1,089 turns, 134 minutes of audio.','Drafted scripts with an LLM, voiced them with text-to-speech, and checked every price automatically.','Found 230 turns where the audio had drifted from the script, and regenerated them.','Compared three speech recognition setups on the same calls. The original Whisper setup got 21.5% of words wrong, the best one 8.4%.'],
+ l:[['Team repository','https://github.com/PhucNguyenThanh04/TeleSale-SudoCode2026']]},
+bi10:{t:'Customer financial health',k:'customer data',n:'67',s:'customers under stress but still active',c:'#FFE3D3',role:'Business Intelligence Season 10, UEL. My part: the financial health task.',
+ f:['Analysed 999 card customers over 12 months, using synthetic data from the organisers.','Spending compared with income, and credit limit use, were most closely tied to stress.'],r:ME+'bi10-financial-health-analysis'},
+movielens:{t:'Movie rating prediction',k:'recommender systems',n:'7',s:'models compared',c:'#DCECF8',role:'Solo project for two university courses.',
+ f:['Compared 7 recommendation models, from SVD to neural filtering in PyTorch.','SVD++ was the most accurate, with an RMSE of 0.85.'],r:ME+'movielens2024'},
+market:{t:'Market data pipeline',k:'machine learning',n:'51.1%',s:'accuracy, same as the base rate',c:'#E9E1F6',role:'Solo project.',
+ f:['One command runs data checks, features, training and the report.','The direction model had no edge over the base rate, and the report says so.'],r:ME+'fin-quant-research'},
+credit:{t:'Credit scoring database',k:'SQL',n:'17',s:'tables behind the queries',c:'#FBE1E8',role:'Course project, team of three. My part: the SQL queries.',
+ f:['Wrote queries for scores, risk groups, outstanding debt and invoices.','The scores are sample data. There is no scoring model behind them.'],r:ME+'fintechcreditscoring'},
+nvidia:{t:'Forecasting NVIDIA returns',k:'time series',n:'1.68%',s:'out-of-sample R²: too small to use',c:'#FFE9B8',role:'Course project, team of six. My part: team lead, research design, code review and report.',
+ f:['Tested whether past returns, the S&P 500 and US macro data can forecast monthly returns.','Compared ARIMA, ARIMAX and VAR in R.'],r:ME+'nvidia-return-forecasting'},
+housing:{t:'Boston housing prices',k:'econometrics',n:'0.80',s:'R² of the final regression',c:'#D8F0EC',role:'Solo project for the Econometrics course.',
+ f:['Compared five regression models in Stata and ran full diagnostic tests.'],r:ME+'bostonhousing'}};
+const $=q=>document.querySelector(q),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const FIELDS=[['Speech AI',['telesale']],['Machine learning',['movielens','market']],['Data and SQL',['bi10','credit']],['Statistics',['nvidia','housing']]];
+$('#grid').innerHTML=FIELDS.map(([f,ks])=>`<h3>${f}</h3>`+ks.map(k=>{const p=P[k];return `<a class="tile${ks.length<2?' solo':''}" href="#p/${k}" style="--c:${p.c}"><b>${p.n}</b><span><strong>${p.t}</strong><em>${p.s}</em></span></a>`}).join('')).join('');
+$('#ml').innerHTML=Object.entries(P).map(([k,p])=>`<a href="#p/${k}">${p.t}</a>`).join('');
+
+// Instagram-style posts: four photos a page on wide screens, one at a time on phones
+const wide=matchMedia('(min-width:801px)');
+document.querySelectorAll('.post').forEach(p=>{
+ const ph=[...p.children],t=document.createElement('div');t.className='track';t.tabIndex=0;t.setAttribute('aria-label','Photos, swipe sideways');
+ p.innerHTML=`<div class="ph"><img src="img/han.jpg" alt=""><span><b>ngochan.lemon</b><span>${p.dataset.where}</span></span></div>`;p.append(t);
+ p.insertAdjacentHTML('beforeend','<span class="cnt" aria-hidden="true"></span><div class="pf"><button aria-label="Previous photos">←</button><span class="dots" aria-hidden="true"></span><button aria-label="Next photos">→</button></div>');
+ const [a,b]=p.querySelectorAll('.pf button'),ds=p.querySelector('.dots'),c=p.querySelector('.cnt'),pf=p.querySelector('.pf');let i=0,n=1;
+ const show=()=>{i=Math.round(t.scrollLeft/(t.clientWidth||1));[...ds.children].forEach((e,k)=>e.classList.toggle('on',k===i));c.textContent=`${i+1}/${n}`;a.disabled=!i;b.disabled=i>=n-1};
+ const go=k=>t.scrollTo({left:k*t.clientWidth,behavior:calm?'auto':'smooth'});
+ const build=()=>{const s=wide.matches?4:1;t.replaceChildren();for(let k=0;k<ph.length;k+=s){const d=document.createElement('div');d.className='page'+(ph.length<3?' duo':ph.length===3?' trio':'');d.append(...ph.slice(k,k+s));t.append(d)}
+  n=t.children.length;ds.innerHTML='<i></i>'.repeat(n);pf.hidden=c.hidden=n<2;t.scrollLeft=0;show()};
+ a.onclick=()=>go(i-1);b.onclick=()=>go(i+1);t.addEventListener('scroll',show,{passive:true});
+ t.addEventListener('keydown',e=>{const s={ArrowRight:1,ArrowLeft:-1}[e.key];if(s){e.preventDefault();go(i+s)}});
+ wide.addEventListener('change',build);build()});
+
+// Dashed route through the lemon stops
+const route=$('.route'),line=document.createElementNS('http://www.w3.org/2000/svg','svg');line.setAttribute('aria-hidden','true');route.prepend(line);
+function draw(){const r=route.getBoundingClientRect(),n=[...route.querySelectorAll('.node')].map(e=>{const b=e.getBoundingClientRect();return[b.x+b.width/2-r.x,b.y+b.height/2-r.y]});
+ let d='M'+n[0];for(let i=1;i<n.length;i++){const[a,b]=[n[i-1],n[i]],m=(a[1]+b[1])/2,s=i%2?34:-34;d+=` C${a[0]+s} ${m} ${b[0]-s} ${m} ${b}`}
+ line.innerHTML=`<path d="${d}" fill="none" stroke="#FFDF85" stroke-width="4" stroke-dasharray="3 13" stroke-linecap="round"/>`}
+new ResizeObserver(draw).observe(route);
+
+// Events: the stop nearest the pointer pulls its details in from the right
+const stops=[...document.querySelectorAll('.stop')];let wait;
+const pick=s=>{clearTimeout(wait);stops.forEach(e=>{e.classList.toggle('on',e===s);e.querySelector('.go').setAttribute('aria-expanded',e===s)})};
+let mx=-1,my=-1; // ignore events caused by the page scrolling under a still pointer
+addEventListener('pointermove',e=>{mx=e.screenX;my=e.screenY},{passive:true});
+stops.forEach(s=>{s.addEventListener('pointermove',e=>{if(mx<0||(e.screenX===mx&&e.screenY===my)||e.pointerType!=='mouse'||e.target.closest('.info')||s.classList.contains('on'))return;clearTimeout(wait);wait=setTimeout(pick,90,s)});
+ s.addEventListener('pointerleave',()=>clearTimeout(wait));
+ const g=s.querySelector('.go');g.onclick=()=>pick(s);g.onfocus=()=>pick(s)});
+pick(stops[0]);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{rootMargin:'0px 0px -22% 0px'});stops.forEach(s=>io.observe(s));
+const fit=()=>{if(wide.matches){route.style.minHeight=Math.max(760,...stops.map(s=>s.querySelector('.info').offsetHeight))+'px'}else route.style.minHeight='';$('#pd').style.setProperty('--gh',$('#grid').offsetHeight+'px')};
+addEventListener('resize',fit);addEventListener('load',fit);fit();
+
+// Menu slides in under the bar
+const menu=$('#menu'),mb=$('#mb'),flip=o=>{menu.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)};
+mb.onclick=()=>flip(!menu.classList.contains('open'));
+addEventListener('click',e=>{if(!e.target.closest('#mb')&&(!e.target.closest('#menu')||e.target.closest('a')))flip(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){flip(false);mb.focus()}});
+const lib=(u,h)=>new Promise((y,n)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/'+u;s.integrity='sha384-'+h;s.crossOrigin='anonymous';s.onload=y;s.onerror=n;document.head.append(s)});
+let libs;const cache={};
+async function readme(r){
+ if(cache[r])return cache[r];
+ libs??=Promise.all([lib('marked/12.0.2/marked.min.js','/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi'),lib('dompurify/3.1.6/purify.min.js','+VfUPEb0PdtChMwmBcBmykRMDd+v6D/oFmB3rZM/puCMDYcIvF968OimRh4KQY9a')]);
+ const base=`https://raw.githubusercontent.com/${r}/main/`,[res]=await Promise.all([fetch(base+'README.md'),libs]);if(!res.ok)throw 0;
+ const box=document.createElement('div');box.innerHTML=DOMPurify.sanitize(marked.parse(await res.text()),{FORBID_TAGS:['style','form','input'],FORBID_ATTR:['style','id']});
+ box.querySelectorAll('img').forEach(i=>{i.src=new URL(i.getAttribute('src')||'',base);i.loading='lazy'});
+ box.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');a.href=h[0]==='#'?`https://github.com/${r}${h}`:new URL(h,`https://github.com/${r}/blob/main/`);a.target='_blank';a.rel='noopener'});
+ return cache[r]=box.innerHTML}
+const pd=$('#pd'),desk=$('.desk'),grid=$('#grid');let cur;
+function place(k){ // phone: details open right under the tapped row
+ const ts=[...grid.querySelectorAll('.tile')],i=ts.findIndex(t=>t.hash==='#p/'+k);
+ if(wide.matches){if(pd.parentNode!==desk)desk.append(pd);pd.hidden=false}
+ else if(i<0){pd.hidden=true}else{pd.hidden=false;let a=ts[i];while(a.nextElementSibling&&a.nextElementSibling.matches('.tile'))a=a.nextElementSibling;if(a.nextSibling!==pd)a.after(pd)}
+ ts.forEach((t,j)=>j===i?t.setAttribute('aria-current','true'):t.removeAttribute('aria-current'))}
+function show(k){
+ cur=k;place(k);if(!k)return;const p=P[k];
+ const L=[...(p.r?[['Open on GitHub','https://github.com/'+p.r]]:[]),...(p.l||[])];
+ pd.innerHTML=`<h3>${p.t}</h3><p class="role">${p.role}</p><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><div class="btns">${L.map(([n,u],i)=>`<a class="btn${i?'':' main'}" href="${u}"${u[0]==='#'?'':' target="_blank" rel="noopener"'}>${n}</a>`).join('')}</div>${p.r?`<details class="rm"${wide.matches?' open':''}><summary class="rmh">README.md</summary><div class="md">Loading the README from GitHub…</div></details>`:''}`;
+ pd.scrollTop=0;pd.classList.remove('in');void pd.offsetWidth;pd.classList.add('in');
+ if(p.r)readme(p.r).catch(()=>'The README could not load here. The GitHub button above opens it.').then(t=>{if(cur===k)pd.querySelector('.md').innerHTML=t})}
+grid.onclick=e=>{const t=e.target.closest('.tile');if(!t)return;e.preventDefault();const k=t.hash.slice(3);
+ if(!wide.matches&&cur===k){history.replaceState(null,'','#work');return show()}
+ history.replaceState(null,'',t.hash);show(k);if(!wide.matches)pd.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'})};
+function route2(){const h=location.hash;
+ if(h.startsWith('#p/')&&P[h.slice(3)]){show(h.slice(3));(wide.matches?$('#work'):pd).scrollIntoView()}
+ else if(h.startsWith('#e-')&&$(h)){pick($(h));if(wide.matches)$('#events').scrollIntoView()}}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#p/"],a[href^="#e-"]');if(a&&!a.closest('#grid')&&a.hash===location.hash)route2()});
+addEventListener('hashchange',route2);wide.addEventListener('change',()=>{show(cur||(wide.matches?'telesale':undefined));fit()});
+show(wide.matches?'telesale':undefined);if(location.hash)route2();
+</script>
+</body>
+</html>
