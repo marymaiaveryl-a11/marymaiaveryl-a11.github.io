@@ -189,7 +189,22 @@ footer p{margin:8px 0 22px;font-size:18px}
  dl{grid-template-columns:1fr}dt{border:0;padding-bottom:0}dd{padding-top:2px}
  .md{padding:16px}
 }
-@media(prefers-reduced-motion:reduce){.ringart,#pd.in{animation:none}.info,.stop.on .info,.node,#menu,#menu.open{transition:none!important}html{scroll-behavior:auto}}
+/* floating: lemons bob, cards and photos lift under the pointer */
+:root{--rest:0 10px 22px -16px rgba(120,95,0,.45);--up:0 22px 34px -18px rgba(120,95,0,.55)}
+@keyframes bob{50%{translate:0 -9px}}
+.a-fruit,.f-fruit{animation:bob 5s ease-in-out infinite}.a-glass,.f-glass{animation:bob 6.2s ease-in-out -2.4s infinite}
+.stop.on .node{animation:bob 3.4s ease-in-out infinite}
+.tile,.next li,.wall img,.paper>img,.read img{box-shadow:var(--rest)}
+.tile,.next li,.wall img,.paper>img,.btn,.ring{transition:translate .35s cubic-bezier(.2,1.3,.4,1),rotate .35s,box-shadow .35s,filter .2s,background .2s}
+.tile[aria-current]{box-shadow:inset 0 0 0 3px var(--ink),var(--rest)}
+@media(hover:hover){
+ .tile:hover,.next li:hover,.paper>img:hover{translate:0 -7px;box-shadow:var(--up)}
+ .tile[aria-current]:hover{box-shadow:inset 0 0 0 3px var(--ink),var(--up)}
+ .wall img:hover{translate:0 -9px;rotate:-1.5deg;box-shadow:var(--up)}.wall img:nth-child(even):hover{rotate:1.5deg}
+ .btn:hover{translate:0 -3px;box-shadow:0 10px 16px -10px rgba(120,95,0,.55)}
+ .high a:hover .ring{translate:0 -5px;box-shadow:var(--up)}
+}
+@media(prefers-reduced-motion:reduce){.a-fruit,.a-glass,.f-fruit,.f-glass,.stop.on .node{animation:none}.tile,.next li,.wall img,.paper>img,.btn,.ring{transition:none}.ringart,#pd.in{animation:none}.info,.stop.on .info,.node,#menu,#menu.open{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
