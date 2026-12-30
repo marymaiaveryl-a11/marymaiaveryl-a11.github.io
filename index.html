@@ -204,6 +204,9 @@ footer p{margin:8px 0 22px;font-size:18px}
  .btn:hover{translate:0 -3px;box-shadow:0 10px 16px -10px rgba(120,95,0,.55)}
  .high a:hover .ring{translate:0 -5px;box-shadow:var(--up)}
 }
+/* press effects */
+.a-fruit,.a-glass,.f-fruit,.f-glass,.node{cursor:pointer}
+.bit{position:fixed;left:0;top:0;z-index:9;pointer-events:none;overflow:visible}
 @media(prefers-reduced-motion:reduce){.a-fruit,.a-glass,.f-fruit,.f-glass,.stop.on .node{animation:none}.tile,.next li,.wall img,.paper>img,.btn,.ring{transition:none}.ringart,#pd.in{animation:none}.info,.stop.on .info,.node,#menu,#menu.open{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -378,6 +381,28 @@ function route2(){const h=location.hash;
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#p/"],a[href^="#e-"]');if(a&&!a.closest('#grid')&&a.hash===location.hash)route2()});
 addEventListener('hashchange',route2);wide.addEventListener('change',()=>{show(cur||(wide.matches?'telesale':undefined));fit()});
 show(wide.matches?'telesale':undefined);if(location.hash)route2();
+
+// Press effects: lemons burst into slices and juice, other controls twinkle
+const NS='http://www.w3.org/2000/svg',rnd=(a,b)=>a+Math.random()*(b-a);
+const SHAPE={slice:'<use href="#lemon"/>',drop:'<path d="M0 -48C22 -14 34 4 34 18A34 34 0 0 1 -34 18C-34 4 -22 -14 0 -48Z"/>',star:'<path d="M0 -50C6 -12 12 -6 50 0C12 6 6 12 0 50C-6 12 -12 6 -50 0C-12 -6 -6 -12 0 -50Z"/>',leaf:'<path d="M-46 20C-34 -30 14 -40 46 -26C34 22 -8 40 -46 20Z"/>'};
+function bit(kind,x,y,size,color,far,ms,fall){
+ const s=document.createElementNS(NS,'svg');s.setAttribute('class','bit');s.setAttribute('viewBox','-50 -50 100 100');s.setAttribute('width',size);s.setAttribute('height',size);s.setAttribute('aria-hidden','true');s.style.fill=color;if(kind!=='slice'){s.style.stroke=kind==='star'?'#fff':'#8A815A';s.style.strokeWidth=kind==='star'?5:4;s.style.paintOrder='stroke'}s.innerHTML=SHAPE[kind];document.body.append(s);
+ const t=rnd(0,Math.PI*2);let dx=Math.cos(t)*far;if(x+dx<size)dx=-dx*.8;if(x+dx>document.documentElement.clientWidth-size)dx=-Math.abs(dx);
+ const dy=Math.sin(t)*far-(fall?far*.35:0),r=rnd(-260,260),at=(a,b,k,q)=>`translate(${x-size/2+a}px,${y-size/2+b}px) rotate(${q}deg) scale(${k})`;
+ const f=kind==='star'?[{transform:at(dx*.3,dy*.3,0,0),opacity:1},{transform:at(dx*.7,dy*.7,1,r*.1),opacity:1,offset:.3},{transform:at(dx*.8,dy*.8,.45,r*.15),opacity:.35,offset:.5},{transform:at(dx*.9,dy*.9,1,r*.2),opacity:1,offset:.7},{transform:at(dx,dy,0,r*.3),opacity:0}]
+ :[{transform:at(0,0,.3,0),opacity:1,easing:'cubic-bezier(.1,.7,.3,1)'},{transform:at(dx,dy,1,r*.6),opacity:1,offset:.45,easing:'cubic-bezier(.5,0,.9,.6)'},{transform:at(dx*1.15,dy+fall,.75,r),opacity:0}];
+ s.animate(f,{duration:ms,fill:'both'}).onfinish=()=>s.remove()}
+function burst(el,x,y){
+ const w=el.getBoundingClientRect().width,far=Math.max(80,Math.min(150,w*1.2)),glass=el.matches('.a-glass,.f-glass');
+ for(let k=0;k<(glass?3:9);k++)bit('slice',x,y,rnd(26,46),'none',rnd(far*.6,far*1.2),rnd(900,1250),120);
+ for(let k=0;k<(glass?20:14);k++)bit('drop',x,y,rnd(12,24),k%2?'#FFC93C':'#FFF3B0',rnd(far*.5,far*1.4),rnd(700,1100),140);
+ if(!glass)for(let k=0;k<2;k++)bit('leaf',x,y,rnd(22,32),'#8CC48E',rnd(far*.6,far),1100,120);
+ el.animate([{scale:1},{scale:'1.18 .86',offset:.12},{scale:glass?.9:0,offset:.24},{scale:glass?1:0,offset:.62},{scale:1.15,offset:.86},{scale:1}],{duration:1150,easing:'ease-out'})}
+function twinkle(x,y){['#FFC93C','#F59E72','#7CBF82','#7FB5E6','#B39AE0','#FFC93C','#F28FA5'].forEach(c=>bit('star',x,y,rnd(18,32),c,rnd(30,64),rnd(600,850),0))}
+if(!calm)document.addEventListener('click',e=>{
+ const l=e.target.closest('.a-fruit,.a-glass,.f-fruit,.f-glass,.node'),c=l||e.target.closest('a,button,summary,.wall img,.next li');if(!c)return;
+ let x=e.clientX,y=e.clientY;if(l||!e.detail){const b=c.getBoundingClientRect();x=b.x+b.width/2;y=b.y+b.height/2}
+ l?l.getAnimations().some(a=>!(a instanceof CSSAnimation||a instanceof CSSTransition))||burst(l,x,y):twinkle(x,y)},true);
 </script>
 </body>
 </html>
